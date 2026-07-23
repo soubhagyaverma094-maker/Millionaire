@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mayu Tiffin Services — Ghar Jaisa Khana, Roz Time Par | Raipur</title>
+<meta name="description" content="Fresh homemade 100% pure veg tiffins delivered across Raipur. Trial meal ₹60. Monthly plans from ₹2000. Free home delivery, FSSAI licensed kitchen.">
+<meta property="og:title" content="Mayu Tiffin Services — Ghar Jaisa Khana, Roz Time Par">
+<meta property="og:description" content="Fresh homemade pure veg tiffins across Raipur. Trial meal ₹60.">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Familjen+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Mayu Tiffin Services","servesCuisine":"Indian Vegetarian","telephone":"+919232120599","priceRange":"₹60-₹3500","address":{"@type":"PostalAddress","addressLocality":"Raipur","addressRegion":"Chhattisgarh","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"180"}}
+</script>
+<style>
+:root{
+  --forest:#1E4620;
+  --leaf:#3F7D34;
+  --cocoa:#4A2C18;
+  --cream:#FDF8ED;
+  --beige:#F2E4C9;
+  --gold:#F2B705;
+  --ember:#D94F0A;
+  --ink:#231A12;
+  --muted:#6E6154;
+  --line:rgba(35,26,18,.12);
+  --steel:linear-gradient(135deg,#e8e9eb,#b9bcc2 40%,#f2f3f5 55%,#9ea3aa);
+  --ff-display:'Fraunces',Georgia,serif;
+  --ff-body:'Familjen Grotesk',system-ui,sans-serif;
+  --ff-script:'Caveat',cursive;
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ff-body);background:var(--cream);color:var(--ink);
+  overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+
+/* ===== TIFFIN LOADER ===== */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--forest);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#loader.gone{opacity:0;visibility:hidden}
+.tif{width:96px;height:120px;position:relative}
+.tier{position:absolute;left:8px;right:8px;height:26px;border-radius:5px;background:var(--steel);
+  border:1.5px solid rgba(255,255,255,.5);opacity:0;transform:translateY(26px);
+  animation:stack .5s cubic-bezier(.34,1.4,.64,1) forwards}
+.tier:nth-child(1){bottom:4px;animation-delay:.1s}
+.tier:nth-child(2){bottom:32px;animation-delay:.3s}
+.tier:nth-child(3){bottom:60px;animation-delay:.5s}
+.tier:nth-child(4){bottom:88px;height:16px;border-radius:6px 6px 4px 4px;animation-delay:.7s}
+@keyframes stack{to{opacity:1;transform:translateY(0)}}
+.handle{position:absolute;left:2px;right:2px;top:8px;bottom:6px;border:2.5px solid rgba(255,255,255,.45);
+  border-radius:14px;opacity:0;animation:fade .5s .95s forwards}
+@keyframes fade{to{opacity:1}}
+.ldtxt{position:absolute;top:calc(50% + 96px);left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--ff-script);font-size:1.5rem;color:var(--gold);opacity:0;animation:fade .6s 1.15s forwards}
+
+/* ===== NAV ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:14px 0;transition:.4s ease}
+header.solid{background:rgba(253,248,237,.86);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line),0 12px 34px -26px rgba(30,70,32,.5);padding:9px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px}
+.brandmark{width:44px;height:44px;border-radius:50%;background:var(--forest);display:grid;place-items:center;
+  flex:0 0 auto;box-shadow:0 6px 18px -8px rgba(30,70,32,.8);transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
+.brand:hover .brandmark{transform:rotate(-8deg) scale(1.06)}
+.brandmark svg{width:24px;height:24px}
+.brandtxt{line-height:1}
+.brandtxt b{font-family:var(--ff-display);font-size:1.42rem;font-weight:900;font-style:italic;color:var(--forest);letter-spacing:-.02em;display:block}
+.brandtxt span{font-size:.53rem;letter-spacing:.26em;color:var(--leaf);font-weight:600;text-transform:uppercase}
+header.dark .brandtxt b,header.dark .brandtxt span{color:var(--cream)}
+header.dark .brandmark{background:rgba(253,248,237,.16);backdrop-filter:blur(8px)}
+nav.links{display:flex;gap:4px;align-items:center}
+nav.links a{padding:9px 14px;border-radius:100px;font-size:.9rem;font-weight:500;transition:.25s;position:relative}
+nav.links a:hover{background:rgba(63,125,52,.1);color:var(--forest)}
+header.dark nav.links a{color:rgba(253,248,237,.9)}
+header.dark nav.links a:hover{background:rgba(253,248,237,.15);color:#fff}
+.navcta{display:flex;gap:9px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:100px;font-weight:600;
+  font-size:.93rem;transition:transform .3s cubic-bezier(.34,1.3,.64,1),box-shadow .3s,background .3s;white-space:nowrap}
+.btn-p{background:var(--ember);color:#fff;box-shadow:0 10px 26px -12px rgba(217,79,10,.9)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(217,79,10,1)}
+.btn-g{background:var(--forest);color:var(--cream);box-shadow:0 10px 26px -12px rgba(30,70,32,.9)}
+.btn-g:hover{transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--line);color:var(--ink);background:rgba(255,255,255,.5)}
+.btn-o:hover{border-color:var(--forest);background:#fff}
+header.dark .btn-o{border-color:rgba(253,248,237,.4);color:var(--cream);background:rgba(253,248,237,.08)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;display:block}
+header.dark .burger i{background:var(--cream)}
+.burger.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on i:nth-child(2){opacity:0}
+.burger.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:880;background:var(--forest);padding:100px 8vw 40px;
+  display:flex;flex-direction:column;gap:2px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.sheet.on{transform:translateY(0)}
+.sheet a{font-family:var(--ff-display);font-size:clamp(1.5rem,6vw,2rem);font-weight:600;color:var(--cream);
+  padding:10px 0;border-bottom:1px solid rgba(253,248,237,.13)}
+.sheet .btn{margin-top:22px;justify-content:center}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;
+  background:radial-gradient(120% 90% at 78% 18%,#2C5E28 0%,#1E4620 45%,#14300F 100%);
+  overflow:hidden;padding:120px 0 70px;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;
+  background:linear-gradient(transparent,var(--cream));z-index:4;pointer-events:none}
+canvas#steam{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.75}
+.glowpool{position:absolute;width:min(760px,110vw);aspect-ratio:1;right:-8%;top:-14%;z-index:0;
+  background:radial-gradient(circle,rgba(242,183,5,.24),transparent 62%);filter:blur(30px);
+  animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.herogrid{position:relative;z-index:5;display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 16px 7px 8px;border-radius:100px;
+  background:rgba(253,248,237,.11);border:1px solid rgba(253,248,237,.22);backdrop-filter:blur(12px);
+  color:var(--cream);font-size:.79rem;font-weight:600;letter-spacing:.05em;margin-bottom:24px}
+.eyebrow em{font-style:normal;background:var(--gold);color:var(--forest);padding:3px 11px;border-radius:100px;font-size:.72rem;font-weight:700}
+h1.headline{font-family:var(--ff-display);font-weight:900;line-height:.93;letter-spacing:-.035em;
+  font-size:clamp(2.9rem,7.4vw,5.6rem);color:var(--cream);margin-bottom:22px}
+h1.headline .l2{display:block;color:var(--gold);font-style:italic;font-weight:700}
+.hsub{color:rgba(253,248,237,.8);font-size:clamp(1rem,2vw,1.16rem);max-width:44ch;margin-bottom:14px}
+.hsub b{color:var(--cream);font-weight:600}
+.hloc{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-family:var(--ff-script);font-size:1.35rem;margin-bottom:30px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.btn-gold{background:var(--gold);color:var(--forest);box-shadow:0 12px 30px -12px rgba(242,183,5,.85);padding:15px 30px;font-size:1rem}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(242,183,5,1)}
+.btn-ghost{border:1.5px solid rgba(253,248,237,.36);color:var(--cream);padding:15px 30px;font-size:1rem;backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(253,248,237,.12);border-color:var(--cream);transform:translateY(-2px)}
+.trustrow{display:flex;gap:26px;flex-wrap:wrap}
+.trust{color:rgba(253,248,237,.78);font-size:.83rem;display:flex;align-items:center;gap:7px;font-weight:500}
+.trust svg{width:16px;height:16px;stroke:var(--gold);flex:0 0 auto}
+
+/* thali */
+.thali-stage{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:480px;margin-inline:auto;width:100%}
+.thali{width:88%;aspect-ratio:1;border-radius:50%;position:relative;
+  background:conic-gradient(from 210deg,#c9ccd2,#f4f5f7 12%,#a8adb5 30%,#eceef1 48%,#9fa4ac 66%,#f2f3f5 84%,#c9ccd2);
+  box-shadow:0 46px 90px -30px rgba(0,0,0,.72),inset 0 0 0 8px rgba(255,255,255,.2);
+  animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+.thali::before{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fbfcfd,#c2c6cc 62%,#8f959d)}
+.katori{position:absolute;border-radius:50%;box-shadow:0 12px 26px -10px rgba(0,0,0,.6),inset 0 0 0 4px rgba(255,255,255,.32);
+  display:grid;place-items:center;font-size:.6rem;font-weight:700;color:rgba(255,255,255,.9);
+  text-shadow:0 1px 3px rgba(0,0,0,.5);letter-spacing:.04em}
+.k-dal{width:27%;aspect-ratio:1;top:15%;left:16%;background:radial-gradient(circle at 36% 30%,#F5C542,#D99A0B 70%,#A66F04)}
+.k-sabzi{width:26%;aspect-ratio:1;top:15%;right:15%;background:radial-gradient(circle at 36% 30%,#E8863A,#C4551A 70%,#8E3A0D)}
+.k-rice{width:31%;aspect-ratio:1;bottom:16%;left:14%;background:radial-gradient(circle at 36% 30%,#ffffff,#e6e2d8 70%,#c9c3b6)}
+.k-salad{width:24%;aspect-ratio:1;bottom:17%;right:16%;background:radial-gradient(circle at 36% 30%,#7DBB52,#3F7D34 70%,#255019)}
+.roti{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 34%,#F4DFB6,#DCBB83 62%,#B98F52);
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.5),inset 0 0 0 3px rgba(0,0,0,.05)}
+.roti::after{content:"";position:absolute;inset:22%;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(140,90,40,.28),transparent 60%),
+             radial-gradient(circle at 70% 60%,rgba(140,90,40,.22),transparent 55%)}
+.orbit{position:absolute;inset:-6%;border-radius:50%;border:1px dashed rgba(242,183,5,.28);animation:spin 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.leafdot{position:absolute;width:11px;height:11px;border-radius:0 50% 0 50%;background:var(--leaf);top:-5px;left:50%;box-shadow:0 0 14px rgba(63,125,52,.7)}
+.pricepop{position:absolute;bottom:2%;right:-2%;width:104px;height:104px;border-radius:50%;background:var(--ember);
+  display:grid;place-items:center;text-align:center;color:#fff;line-height:1.1;
+  box-shadow:0 20px 44px -14px rgba(217,79,10,.95);border:3px dashed rgba(255,255,255,.5);
+  animation:pulse 2.8s ease-in-out infinite;z-index:6}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pricepop span{display:block;font-size:.56rem;letter-spacing:.13em;font-weight:700;opacity:.92}
+.pricepop b{font-family:var(--ff-display);font-size:1.85rem;font-weight:900;display:block}
+
+/* ===== MARQUEE ===== */
+.strip{background:var(--forest);color:var(--cream);padding:15px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:6}
+.strip-in{display:inline-flex;gap:42px;animation:slide 30s linear infinite;will-change:transform}
+.strip span{font-family:var(--ff-display);font-style:italic;font-size:1.02rem;font-weight:600;display:inline-flex;align-items:center;gap:42px}
+.strip span::after{content:"❦";color:var(--gold);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ===== SECTIONS ===== */
+section{padding:clamp(70px,9vw,120px) 0;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--leaf);margin-bottom:16px}
+.tag::before{content:"";width:26px;height:1.5px;background:var(--gold)}
+h2{font-family:var(--ff-display);font-weight:700;font-size:clamp(2.05rem,4.6vw,3.4rem);line-height:1.03;
+  letter-spacing:-.03em;color:var(--forest);margin-bottom:16px}
+h2 em{font-style:italic;color:var(--ember)}
+.lede{color:var(--muted);font-size:1.05rem;max-width:56ch}
+.sechead{margin-bottom:52px}
+.sechead.mid{text-align:center;margin-inline:auto}
+.sechead.mid .lede{margin-inline:auto}
+.sechead.mid .tag{justify-content:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== TIFFIN CONTENTS ===== */
+#tiffin{background:linear-gradient(var(--cream),var(--beige))}
+.contents{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:8px}
+.item{background:rgba(253,248,237,.75);border:1px solid var(--line);border-radius:var(--r);padding:26px 14px;
+  text-align:center;transition:transform .45s cubic-bezier(.34,1.3,.64,1),box-shadow .45s,background .45s;backdrop-filter:blur(8px)}
+.item:hover{transform:translateY(-9px);background:#fff;box-shadow:0 24px 46px -22px rgba(30,70,32,.4)}
+.bowl{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;position:relative;
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.34),0 10px 22px -10px rgba(0,0,0,.4)}
+.item:hover .bowl{animation:wobble .6s ease}
+@keyframes wobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg) scale(1.07)}65%{transform:rotate(7deg) scale(1.04)}}
+.item h4{font-family:var(--ff-display);font-size:1.02rem;font-weight:700;color:var(--forest);margin-bottom:3px}
+.item p{font-size:.79rem;color:var(--muted);line-height:1.4}
+.steamline{position:absolute;top:-14px;left:50%;width:2px;height:15px;border-radius:2px;background:linear-gradient(transparent,rgba(255,255,255,.85));opacity:0}
+.item:hover .steamline{animation:rise 1.5s ease-out infinite}
+.item:hover .steamline:nth-child(2){animation-delay:.45s;margin-left:-8px}
+.item:hover .steamline:nth-child(3){animation-delay:.85s;margin-left:8px}
+@keyframes rise{0%{opacity:0;transform:translateY(4px) scaleY(.5)}35%{opacity:.9}100%{opacity:0;transform:translateY(-16px) scaleY(1.3)}}
+
+/* ===== PLANS ===== */
+#plans{background:var(--beige)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:30px 24px;position:relative;
+  display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.34,1.3,.64,1),box-shadow .45s}
+.plan:hover{transform:translateY(-10px);box-shadow:0 30px 60px -28px rgba(30,70,32,.5)}
+.plan h3{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:14px}
+.amt{font-family:var(--ff-display);font-size:2.7rem;font-weight:900;color:var(--forest);line-height:1;letter-spacing:-.04em;margin-bottom:6px}
+.per{font-size:.8rem;color:var(--muted);margin-bottom:20px}
+.plan ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;flex:1}
+.plan li{font-size:.87rem;color:var(--ink);display:flex;gap:9px;align-items:flex-start}
+.plan li svg{width:15px;height:15px;stroke:var(--leaf);flex:0 0 auto;margin-top:4px}
+.plan .btn{width:100%;justify-content:center}
+.badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--forest);
+  font-size:.65rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:5px 15px;border-radius:100px;white-space:nowrap;
+  box-shadow:0 8px 20px -8px rgba(242,183,5,.9)}
+.plan.hero-plan{background:var(--forest);border-color:var(--forest);box-shadow:0 30px 62px -28px rgba(30,70,32,.75)}
+.plan.hero-plan h3{color:rgba(253,248,237,.65)}
+.plan.hero-plan .amt{color:var(--gold)}
+.plan.hero-plan .per,.plan.hero-plan li{color:rgba(253,248,237,.86)}
+.plan.hero-plan li svg{stroke:var(--gold)}
+.strike{text-decoration:line-through;opacity:.5;font-size:1.15rem;font-weight:600;margin-right:8px;font-family:var(--ff-body)}
+.savings{background:rgba(242,183,5,.16);color:var(--gold);font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:8px;display:inline-block;margin-bottom:16px}
+
+/* ===== WEEKLY ===== */
+.weekly{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.dish{border-radius:var(--r);overflow:hidden;background:var(--cream);border:1px solid var(--line);
+  padding:22px 14px;text-align:center;transition:transform .45s cubic-bezier(.34,1.3,.64,1),box-shadow .45s}
+.dish:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 24px 48px -24px rgba(30,70,32,.45)}
+.disc{width:74px;height:74px;border-radius:50%;margin:0 auto 13px;position:relative;
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),0 12px 24px -10px rgba(0,0,0,.45);transition:transform .6s}
+.dish:hover .disc{transform:rotate(180deg) scale(1.06)}
+.dish b{font-size:.88rem;color:var(--forest);font-weight:600;display:block}
+
+/* ===== JOURNEY (signature) ===== */
+#journey{background:var(--forest);color:var(--cream);overflow:hidden}
+#journey h2{color:var(--cream)}
+#journey h2 em{color:var(--gold)}
+#journey .lede{color:rgba(253,248,237,.72)}
+#journey .tag{color:var(--gold)}
+.rail{position:relative;margin-top:56px;padding-left:52px}
+.railline{position:absolute;left:19px;top:6px;bottom:6px;width:2px;background:rgba(253,248,237,.16);border-radius:2px}
+.railfill{position:absolute;left:0;top:0;width:100%;background:linear-gradient(var(--gold),var(--ember));height:0;transition:height .1s linear;border-radius:2px;
+  box-shadow:0 0 14px rgba(242,183,5,.65)}
+.stop{position:relative;padding:0 0 34px}
+.dot{position:absolute;left:-45px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--forest);
+  border:2px solid rgba(253,248,237,.32);transition:.45s}
+.stop.lit .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(242,183,5,.18),0 0 22px rgba(242,183,5,.8);transform:scale(1.18)}
+.stop .time{font-family:var(--ff-script);font-size:1.28rem;color:var(--gold);line-height:1;margin-bottom:5px;display:block}
+.stop h4{font-family:var(--ff-display);font-size:1.22rem;font-weight:600;margin-bottom:5px}
+.stop p{color:rgba(253,248,237,.66);font-size:.93rem;max-width:52ch}
+.autotag{display:inline-block;margin-top:9px;font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+  color:var(--gold);background:rgba(242,183,5,.13);border:1px solid rgba(242,183,5,.3);padding:4px 11px;border-radius:100px}
+
+/* ===== WHY ===== */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.wcell{background:var(--cream);padding:30px 22px;transition:background .4s;position:relative}
+.wcell:hover{background:#fff}
+.wcell::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.7,.3,1)}
+.wcell:hover::after{width:100%}
+.wcell svg{width:26px;height:26px;stroke:var(--leaf);margin-bottom:14px}
+.wcell h4{font-family:var(--ff-display);font-size:1.06rem;font-weight:700;color:var(--forest);margin-bottom:5px}
+.wcell p{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+/* ===== AI CONCIERGE ===== */
+#ai{background:linear-gradient(var(--beige),var(--cream))}
+.aiwrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.chat{background:var(--cream);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  box-shadow:0 36px 80px -36px rgba(30,70,32,.55)}
+.chathead{background:var(--forest);padding:15px 20px;display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:0 0 auto;
+  font-family:var(--ff-display);font-weight:900;color:var(--forest);font-size:1.08rem}
+.chathead b{color:var(--cream);font-size:.96rem;display:block;line-height:1.25}
+.chathead small{color:var(--gold);font-size:.72rem;display:flex;align-items:center;gap:5px}
+.dotlive{width:6px;height:6px;border-radius:50%;background:#5FD068;box-shadow:0 0 8px #5FD068;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.msgs{padding:20px;display:flex;flex-direction:column;gap:11px;min-height:300px;background:
+  radial-gradient(circle at 12% 12%,rgba(63,125,52,.05),transparent 40%)}
+.msg{max-width:82%;padding:11px 16px;border-radius:16px;font-size:.9rem;line-height:1.5;
+  opacity:0;transform:translateY(10px);animation:pop .5s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.me{background:var(--leaf);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 20px}
+.chip{padding:8px 14px;border-radius:100px;border:1px solid var(--line);font-size:.8rem;font-weight:500;
+  background:rgba(255,255,255,.7);transition:.25s}
+.chip:hover{background:var(--forest);color:var(--cream);border-color:var(--forest);transform:translateY(-2px)}
+.ailist{display:grid;gap:2px;margin-top:26px}
+.airow{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.airow:last-child{border:none}
+.aiicon{width:36px;height:36px;border-radius:11px;background:rgba(63,125,52,.11);display:grid;place-items:center;flex:0 0 auto}
+.aiicon svg{width:18px;height:18px;stroke:var(--leaf)}
+.airow b{font-size:.95rem;color:var(--forest);display:block;margin-bottom:2px;font-weight:600}
+.airow p{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+/* ===== REVIEWS ===== */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.rev{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;transition:transform .45s,box-shadow .45s}
+.rev:hover{transform:translateY(-6px);box-shadow:0 26px 52px -26px rgba(30,70,32,.42)}
+.rev::before{content:"❝";position:absolute;top:12px;right:22px;font-family:var(--ff-display);font-size:3.4rem;color:rgba(242,183,5,.24);line-height:1}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:12px;font-size:.95rem}
+.rev p{font-size:.96rem;line-height:1.65;margin-bottom:18px;color:var(--ink)}
+.who{display:flex;align-items:center;gap:11px}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;
+  font-weight:700;font-size:.9rem;flex:0 0 auto}
+.who b{font-size:.9rem;display:block;color:var(--forest)}
+.who small{font-size:.76rem;color:var(--muted)}
+
+/* ===== FAQ ===== */
+.faqs{max-width:800px;margin-inline:auto;border-top:1px solid var(--line)}
+.faq{border-bottom:1px solid var(--line)}
+.faq button{width:100%;text-align:left;padding:22px 46px 22px 0;position:relative;
+  font-family:var(--ff-display);font-size:clamp(1.02rem,2vw,1.18rem);font-weight:600;color:var(--forest);transition:color .3s}
+.faq button:hover{color:var(--ember)}
+.faq button::after{content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:translateY(-70%) rotate(45deg);transition:transform .4s cubic-bezier(.34,1.3,.64,1)}
+.faq.on button::after{transform:translateY(-25%) rotate(-135deg)}
+.faqbody{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.faqbody p{padding:0 0 22px;color:var(--muted);font-size:.96rem;line-height:1.7;max-width:66ch}
+
+/* ===== CTA ===== */
+#order{background:radial-gradient(110% 100% at 50% 0%,#2C5E28,#1E4620 55%,#14300F);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+#order h2{color:var(--cream);font-size:clamp(2.2rem,6vw,4rem)}
+#order h2 em{color:var(--gold)}
+#order .lede{color:rgba(253,248,237,.75);margin-inline:auto;margin-bottom:32px}
+.orderbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.startsteps{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;padding-top:34px;border-top:1px solid rgba(253,248,237,.15)}
+.sstep{text-align:left;max-width:210px}
+.sstep b{font-family:var(--ff-script);font-size:1.5rem;color:var(--gold);display:block;line-height:1}
+.sstep span{font-size:.87rem;color:rgba(253,248,237,.72)}
+
+/* ===== FOOTER ===== */
+footer{background:#14300F;color:rgba(253,248,237,.66);padding:64px 0 26px;font-size:.9rem}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:38px;margin-bottom:44px}
+footer h5{color:var(--cream);font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:var(--gold)}
+.fbrand b{font-family:var(--ff-display);font-size:1.9rem;font-style:italic;font-weight:900;color:var(--cream);display:block;line-height:1;letter-spacing:-.02em}
+.fbrand span{font-size:.58rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.fbrand p{margin-top:16px;max-width:34ch;line-height:1.7}
+.pays{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.pay{padding:5px 11px;border:1px solid rgba(253,248,237,.2);border-radius:7px;font-size:.72rem;font-weight:600;color:rgba(253,248,237,.8)}
+.fbot{border-top:1px solid rgba(253,248,237,.12);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem}
+.fbot a{color:var(--gold)}
+
+/* ===== FLOATING ===== */
+.dock{position:fixed;right:18px;bottom:18px;z-index:800;display:flex;flex-direction:column;gap:11px}
+.fab{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
+.fab:hover{transform:scale(1.12) translateY(-3px)}
+.fab svg{width:25px;height:25px}
+.fab-wa{background:#25D366}
+.fab-call{background:var(--ember)}
+.fab-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.4s ease-out infinite}
+.fab-wa{position:relative}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+/* toast */
+.toast{position:fixed;left:18px;bottom:18px;z-index:790;background:var(--cream);border:1px solid var(--line);
+  border-radius:14px;padding:12px 17px;display:flex;gap:11px;align-items:center;max-width:290px;
+  box-shadow:0 20px 44px -20px rgba(30,70,32,.5);transform:translateY(130%);transition:transform .6s cubic-bezier(.34,1.2,.64,1)}
+.toast.on{transform:none}
+.toast .tav{width:32px;height:32px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:0 0 auto;font-size:.98rem}
+.toast b{font-size:.82rem;display:block;color:var(--forest)}
+.toast small{font-size:.73rem;color:var(--muted)}
+
+@media(max-width:980px){
+  .herogrid{grid-template-columns:1fr;gap:40px}
+  .thali-stage{max-width:340px;order:-1}
+  .aiwrap{grid-template-columns:1fr;gap:36px}
+  .contents{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  nav.links,.navcta .btn{display:none}
+  .burger{display:flex}
+}
+@media(max-width:600px){
+  .contents{grid-template-columns:repeat(2,1fr)}
+  .weekly{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr;gap:30px}
+  .pricepop{width:86px;height:86px;right:0}
+  .toast{display:none}
+  .rail{padding-left:40px}
+  .dot{left:-36px}
+  .railline{left:12px}
+  .startsteps{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="tif">
+    <div class="tier"></div><div class="tier"></div><div class="tier"></div><div class="tier"></div>
+    <div class="handle"></div>
+    <div class="ldtxt">Ghar jaisa khana aa raha hai…</div>
+  </div>
+</div>
+
+<header id="hdr" class="dark">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Mayu Tiffin Services home">
+      <span class="brandmark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="1.6" stroke-linecap="round">
+          <rect x="6" y="8" width="12" height="4" rx="1"/><rect x="6" y="13" width="12" height="4" rx="1"/>
+          <rect x="6" y="18" width="12" height="3" rx="1"/><path d="M7 8V6.5a5 5 0 0 1 10 0V8"/>
+        </svg>
+      </span>
+      <span class="brandtxt"><b>Mayu</b><span>Tiffin Services</span></span>
+    </a>
+    <nav class="links">
+      <a href="#tiffin">Tiffin</a><a href="#plans">Plans</a><a href="#weekly">Menu</a>
+      <a href="#journey">How it works</a><a href="#ai">AI Assistant</a><a href="#reviews">Reviews</a>
+    </nav>
+    <div class="navcta">
+      <a href="tel:9232120599" class="btn btn-o">Call</a>
+      <a href="#order" class="btn btn-p">Order now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet">
+  <a href="#tiffin">Tiffin</a><a href="#plans">Plans</a><a href="#weekly">Weekly menu</a>
+  <a href="#journey">How it works</a><a href="#ai">AI Assistant</a><a href="#reviews">Reviews</a><a href="#faq">FAQs</a>
+  <a href="https://wa.me/919232120599" class="btn btn-gold">Order on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="glowpool"></div>
+  <canvas id="steam"></canvas>
+  <div class="wrap herogrid">
+    <div>
+      <span class="eyebrow"><em>₹60</em> Try your first tiffin today</span>
+      <h1 class="headline">Ghar jaisa khana,<span class="l2">roz time par.</span></h1>
+      <p class="hsub">Fresh, homemade, <b>100% pure veg</b> tiffins — cooked every morning in an FSSAI-licensed kitchen and delivered hot to your door.</p>
+      <span class="hloc">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Serving across Raipur
+      </span>
+      <div class="hbtns">
+        <a href="#order" class="btn btn-gold">Order now
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#plans" class="btn btn-ghost">View plans</a>
+      </div>
+      <div class="trustrow">
+        <span class="trust"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>FSSAI licensed kitchen</span>
+        <span class="trust"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 18h11a3 3 0 0 0 3-3V9H5z"/><circle cx="8" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free home delivery</span>
+        <span class="trust"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>On-time, every day</span>
+      </div>
+    </div>
+    <div class="thali-stage">
+      <div class="orbit"><span class="leafdot"></span></div>
+      <div class="thali">
+        <div class="katori k-dal">DAL</div>
+        <div class="katori k-sabzi">SABZI</div>
+        <div class="katori k-rice">RICE</div>
+        <div class="katori k-salad">SALAD</div>
+        <div class="roti"></div>
+      </div>
+      <div class="pricepop"><div><span>TRIAL</span><b>₹60</b></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="strip-in">
+  <span>Fresh Taste</span><span>Homemade Love</span><span>Everyday</span><span>Friday Special Menu</span><span>100% Pure Veg</span>
+  <span>Fresh Taste</span><span>Homemade Love</span><span>Everyday</span><span>Friday Special Menu</span><span>100% Pure Veg</span>
+</div></div>
+
+<!-- TIFFIN -->
+<section id="tiffin">
+  <div class="wrap">
+    <div class="sechead mid rv" style="max-width:620px">
+      <span class="tag">Har tiffin mein kya hai</span>
+      <h2>Five things. <em>Every single day.</em></h2>
+      <p class="lede">No surprises, no shortcuts. The same complete home-style thali you'd get if your mother packed it herself.</p>
+    </div>
+    <div class="contents">
+      <div class="item rv">
+        <div class="bowl" style="background:radial-gradient(circle at 36% 30%,#F4DFB6,#DCBB83 65%,#B98F52)">
+          <span class="steamline"></span><span class="steamline"></span><span class="steamline"></span>
+        </div>
+        <h4>3 Rotis</h4><p>Soft, handmade each morning</p>
+      </div>
+      <div class="item rv" style="transition-delay:.06s">
+        <div class="bowl" style="background:radial-gradient(circle at 36% 30%,#fff,#e8e4da 65%,#c8c2b5)">
+          <span class="steamline"></span><span class="steamline"></span><span class="steamline"></span>
+        </div>
+        <h4>Rice</h4><p>Plain or jeera, steamed fresh</p>
+      </div>
+      <div class="item rv" style="transition-delay:.12s">
+        <div class="bowl" style="background:radial-gradient(circle at 36% 30%,#F5C542,#D99A0B 65%,#A66F04)">
+          <span class="steamline"></span><span class="steamline"></span><span class="steamline"></span>
+        </div>
+        <h4>Dal</h4><p>Fry, tadka, moong, kadhi, sambhar</p>
+      </div>
+      <div class="item rv" style="transition-delay:.18s">
+        <div class="bowl" style="background:radial-gradient(circle at 36% 30%,#E8863A,#C4551A 65%,#8E3A0D)">
+          <span class="steamline"></span><span class="steamline"></span><span class="steamline"></span>
+        </div>
+        <h4>Seasonal Sabzi</h4><p>Whatever's freshest at the mandi</p>
+      </div>
+      <div class="item rv" style="transition-delay:.24s">
+        <div class="bowl" style="background:radial-gradient(circle at 36% 30%,#7DBB52,#3F7D34 65%,#255019)">
+          <span class="steamline"></span><span class="steamline"></span><span class="steamline"></span>
+        </div>
+        <h4>Salad &amp; Pickle</h4><p>Cut fresh, packed cold</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="tag">Affordable plans</span>
+      <h2>Start with one meal.<br><em>Stay for the month.</em></h2>
+      <p class="lede">No lock-in, no joining fee. Pause any day you're travelling and we'll add those meals back to your plan.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Trial Meal</h3><div class="amt">₹60</div><p class="per">one-time, first order</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Full thali, no commitment</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Free delivery included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Taste before you subscribe</li>
+        </ul>
+        <a href="https://wa.me/919232120599?text=Hi%20Mayu%2C%20I%20want%20the%20%E2%82%B960%20trial%20meal" class="btn btn-o">Try for ₹60</a>
+      </div>
+      <div class="plan rv" style="transition-delay:.06s">
+        <h3>Per Meal</h3><div class="amt">₹70</div><p class="per">pay as you go</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Order any day you like</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Lunch or dinner slot</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Great for irregular schedules</li>
+        </ul>
+        <a href="https://wa.me/919232120599?text=Hi%20Mayu%2C%20I%20want%20a%20single%20meal" class="btn btn-o">Order a meal</a>
+      </div>
+      <div class="plan rv" style="transition-delay:.12s">
+        <span class="badge">Most popular</span>
+        <h3>Monthly Lunch</h3><div class="amt">₹2000</div><p class="per">≈ ₹67 per meal, Mon–Sun lunch</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Daily lunch delivery</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Friday special included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Pause anytime, meals carry over</li>
+        </ul>
+        <a href="https://wa.me/919232120599?text=Hi%20Mayu%2C%20I%20want%20the%20Monthly%20Lunch%20plan" class="btn btn-g">Choose lunch</a>
+      </div>
+      <div class="plan rv" style="transition-delay:.18s">
+        <h3>Monthly Dinner</h3><div class="amt">₹2000</div><p class="per">Mon–Sat dinner</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Hot dinner at your door</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Perfect for late shifts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Sunday dinner not served</li>
+        </ul>
+        <a href="https://wa.me/919232120599?text=Hi%20Mayu%2C%20I%20want%20the%20Monthly%20Dinner%20plan" class="btn btn-o">Choose dinner</a>
+      </div>
+      <div class="plan hero-plan rv" style="transition-delay:.24s">
+        <span class="badge">Best value</span>
+        <h3>Lunch + Dinner</h3>
+        <div class="amt"><span class="strike">₹4000</span>₹3500</div>
+        <p class="per">both meals, all month</p>
+        <span class="savings">You save ₹500 every month</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Two full thalis daily</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Priority delivery slot</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Free salad or sweet on Fridays</li>
+        </ul>
+        <a href="https://wa.me/919232120599?text=Hi%20Mayu%2C%20I%20want%20the%20Lunch%20%2B%20Dinner%20plan%20at%20%E2%82%B93500" class="btn btn-gold">Get best value</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY -->
+<section id="weekly">
+  <div class="wrap">
+    <div class="sechead mid rv" style="max-width:620px">
+      <span class="tag">Weekly specials</span>
+      <h2>Friday is a <em>little different.</em></h2>
+      <p class="lede">Every week the chef puts something extra in your tiffin — no charge, no asking.</p>
+    </div>
+    <div class="weekly">
+      <div class="dish rv"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#F7E9C4,#DDC48A 65%,#B39A5E)"></div><b>Pulao Rice</b></div>
+      <div class="dish rv" style="transition-delay:.05s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#fff,#f0eee8 65%,#d4d0c6)"></div><b>Raita</b></div>
+      <div class="dish rv" style="transition-delay:.1s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#FBE8A6,#E9C55C 65%,#C09A2E)"></div><b>Custard Kheer</b></div>
+      <div class="dish rv" style="transition-delay:.15s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#FDF3DC,#EBDCB8 65%,#C9B78C)"></div><b>Sewaiya</b></div>
+      <div class="dish rv" style="transition-delay:.2s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#F2A24E,#D2691E 65%,#96450F)"></div><b>Matar Paneer</b></div>
+      <div class="dish rv" style="transition-delay:.25s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#6FA83C,#3F7D34 65%,#22521A)"></div><b>Palak Paneer</b></div>
+      <div class="dish rv" style="transition-delay:.3s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#8A6136,#5C3A1B 65%,#3A2410)"></div><b>Mushroom</b></div>
+      <div class="dish rv" style="transition-delay:.35s"><div class="disc" style="background:radial-gradient(circle at 36% 30%,#E88A3C,#B8481A 65%,#7E2F0D)"></div><b>Veg Manchurian</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sechead rv" style="max-width:640px">
+      <span class="tag">One day at Mayu</span>
+      <h2>From the mandi at 6 AM<br>to <em>your table by 1.</em></h2>
+      <p class="lede">Every tiffin follows the same seven hours. The kitchen runs on people; the tracking runs on software.</p>
+    </div>
+    <div class="rail" id="rail">
+      <div class="railline"><div class="railfill" id="railfill"></div></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">6:00 AM</span>
+        <h4>Vegetables picked, not delivered</h4>
+        <p>Our cook goes to the mandi herself. Whatever looks best that morning becomes the day's sabzi.</p></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">7:30 AM</span>
+        <h4>Dal on the flame, atta kneaded</h4>
+        <p>Slow-cooked dal, dough rested for softer rotis. Nothing frozen, nothing from yesterday.</p></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">9:00 AM</span>
+        <h4>Kitchen board fills up</h4>
+        <p>Every active subscription appears on the kitchen screen — counts, addresses, and today's skips.</p>
+        <span class="autotag">Auto-synced from orders</span></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">11:00 AM</span>
+        <h4>Rotis on the tawa</h4>
+        <p>Made in batches so the last tiffin packed is as soft as the first.</p></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">11:45 AM</span>
+        <h4>Sealed, labelled, loaded</h4>
+        <p>Each tiffin gets your name and slot. You get a WhatsApp the moment it leaves.</p>
+        <span class="autotag">WhatsApp dispatch alert</span></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">12:30 PM</span>
+        <h4>Rider on the way</h4>
+        <p>Live ETA on your order page. Free delivery, always — no surge, no minimum.</p>
+        <span class="autotag">Live tracking</span></div>
+
+      <div class="stop"><span class="dot"></span><span class="time">8:00 PM</span>
+        <h4>Tomorrow already planned</h4>
+        <p>Skipping a meal? Tell us before 8 PM and it moves to the end of your plan instead of being lost.</p>
+        <span class="autotag">Auto renewal reminder</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sechead rv" style="max-width:600px">
+      <span class="tag">Why families stay</span>
+      <h2>Ten reasons,<br>one <em>simple promise.</em></h2>
+    </div>
+    <div class="why rv">
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg><h4>Cooked fresh daily</h4><p>Nothing is made the night before.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2C7 6 5 9 5 13a7 7 0 0 0 14 0c0-4-2-7-7-11z"/></svg><h4>100% pure veg</h4><p>Separate utensils, no exceptions.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h4>FSSAI licensed</h4><p>Inspected, certified kitchen.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 18h11a3 3 0 0 0 3-3V9H5z"/><circle cx="8" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h4>Free delivery</h4><p>Anywhere in Raipur, no fee.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h4>On time, daily</h4><p>Lunch by 1, dinner by 8.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3h12l-1 8H7z"/><path d="M8 11v10M16 11v10"/></svg><h4>Light on the stomach</h4><p>Less oil, home-style masala.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l2.6 5.6L21 9.3l-4.5 4.3 1.1 6.1L12 16.8 6.4 19.7l1.1-6.1L3 9.3l6.4-.7z"/></svg><h4>Friday specials</h4><p>Paneer, kheer or rajma, free.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><h4>Pause anytime</h4><p>Travelling? Meals carry forward.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg><h4>UPI &amp; cards</h4><p>PhonePe, GPay, Paytm, netbanking.</p></div>
+      <div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1z"/></svg><h4>Cooked with love</h4><p>One family kitchen, not a factory.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="wrap aiwrap">
+    <div class="rv">
+      <span class="tag">Mayu Assistant</span>
+      <h2>Ask in Hindi.<br>Ask in <em>English.</em></h2>
+      <p class="lede">Our assistant answers on WhatsApp and on this page — plans, today's menu, allergies, delivery time, pausing a meal. If it can't help, a human picks up within minutes.</p>
+      <div class="ailist">
+        <div class="airow"><span class="aiicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div><b>Order on WhatsApp</b><p>Send your area, meal choice and start date. That's it.</p></div></div>
+        <div class="airow"><span class="aiicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10a7 7 0 0 1-14 0M12 17v4"/></svg></span>
+          <div><b>Order by voice</b><p>Say what you want in Hindi — the assistant reads it back before confirming.</p></div></div>
+        <div class="airow"><span class="aiicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M12 2C7 6 5 9 5 13a7 7 0 0 0 14 0c0-4-2-7-7-11z"/></svg></span>
+          <div><b>Allergy &amp; diet check</b><p>Tell us once. Every future tiffin is flagged in the kitchen automatically.</p></div></div>
+        <div class="airow"><span class="aiicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>Live delivery ETA</b><p>Ask "khana kab aayega" and get the rider's real arrival time.</p></div></div>
+        <div class="airow"><span class="aiicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+          <div><b>Plan suggestions</b><p>Student, working professional, or family of four — we suggest what fits.</p></div></div>
+      </div>
+    </div>
+    <div class="chat rv" style="transition-delay:.1s">
+      <div class="chathead">
+        <span class="avatar">M</span>
+        <div><b>Mayu Assistant</b><small><span class="dotlive"></span>Online · replies instantly</small></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chips">
+        <button class="chip" data-q="Aaj ka menu kya hai?">Aaj ka menu?</button>
+        <button class="chip" data-q="Monthly plan kitne ka hai?">Monthly plan price</button>
+        <button class="chip" data-q="Kal ka tiffin skip karna hai">Skip tomorrow</button>
+        <button class="chip" data-q="Delivery kab tak aayegi?">Delivery time</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sechead mid rv" style="max-width:600px">
+      <span class="tag">4.9 average · 180+ reviews</span>
+      <h2>What Raipur <em>says.</em></h2>
+    </div>
+    <div class="revs">
+      <div class="rev rv"><div class="stars">★★★★★</div>
+        <p>Ghar jaisa taste, time par delivery aur bahut healthy khana. Six months ho gaye, ek din bhi late nahi hua.</p>
+        <div class="who"><span class="av">RS</span><div><b>Rahul S.</b><small>Pachpedi Naka · Lunch + Dinner</small></div></div></div>
+      <div class="rev rv" style="transition-delay:.08s"><div class="stars">★★★★★</div>
+        <p>I'm a student and cooking daily was impossible. ₹2000 a month for lunch is cheaper than the mess and tastes far better.</p>
+        <div class="who"><span class="av">AK</span><div><b>Ankita K.</b><small>Santoshi Nagar · Monthly Lunch</small></div></div></div>
+      <div class="rev rv" style="transition-delay:.16s"><div class="stars">★★★★★</div>
+        <p>Friday special mein paneer aata hai without asking. Roti soft rehti hai even at 1 PM. Papa ke liye bhi start kar diya.</p>
+        <div class="who"><span class="av">MV</span><div><b>Manish V.</b><small>Shankar Nagar · Monthly Dinner</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:linear-gradient(var(--cream),var(--beige))">
+  <div class="wrap">
+    <div class="sechead mid rv" style="max-width:560px">
+      <span class="tag">Questions</span><h2>Before you <em>order.</em></h2>
+    </div>
+    <div class="faqs rv">
+      <div class="faq"><button>Which areas of Raipur do you deliver to?</button>
+        <div class="faqbody"><p>We deliver across Raipur with free home delivery. Pachpedi Naka, Santoshi Nagar and nearby areas are our fastest routes. Send us your location on WhatsApp and we'll confirm your delivery slot immediately.</p></div></div>
+      <div class="faq"><button>Is dinner available on Sunday?</button>
+        <div class="faqbody"><p>Sunday lunch is available as usual. Sunday dinner is not served — the kitchen team gets one evening off. Monday to Saturday, both lunch and dinner run normally.</p></div></div>
+      <div class="faq"><button>Can I pause my subscription if I'm travelling?</button>
+        <div class="faqbody"><p>Yes. Message us before 8 PM the previous day and those meals are added to the end of your plan instead of being lost. There's no charge and no limit on how often you pause.</p></div></div>
+      <div class="faq"><button>What's in the Friday special?</button>
+        <div class="faqbody"><p>It rotates weekly — paneer dishes, rajma, pulao, custard kheer, sewaiya or veg manchurian. It's included in every plan at no extra cost.</p></div></div>
+      <div class="faq"><button>How do I pay?</button>
+        <div class="faqbody"><p>UPI, PhonePe, Google Pay, Paytm, cards and net banking. Monthly plans can be paid at the start of the cycle, and you'll get an invoice on WhatsApp each month.</p></div></div>
+      <div class="faq"><button>Is the food really pure vegetarian?</button>
+        <div class="faqbody"><p>Completely. The kitchen has never handled non-vegetarian food, and we're FSSAI licensed. No onion-garlic tiffins can be arranged on request for the monthly plans.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag" style="color:var(--gold);justify-content:center;display:inline-flex">Get started today</span>
+      <h2>Kal se tiffin<br><em>shuru karein?</em></h2>
+      <p class="lede">Send us three things on WhatsApp and your first tiffin arrives tomorrow.</p>
+      <div class="orderbtns">
+        <a href="https://wa.me/919232120599?text=Hi%20Mayu%2C%20I%20want%20to%20start%20a%20tiffin.%20My%20area%20is%3A" class="btn btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.4z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a href="tel:9232120599" class="btn btn-ghost">Call 92321 20599</a>
+      </div>
+      <div class="startsteps">
+        <div class="sstep"><b>Your area</b><span>Tell us where in Raipur you are, so we can set your delivery slot.</span></div>
+        <div class="sstep"><b>Lunch, dinner or both</b><span>Pick one meal or take the ₹3500 plan and get both.</span></div>
+        <div class="sstep"><b>Start date</b><span>Say the word and we'll have a tiffin at your door that day.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <b>Mayu</b><span>Tiffin Services</span>
+        <p>Homely food, made with love, delivered with care. Fresh homemade pure veg tiffins across Raipur, every single day.</p>
+        <div class="pays"><span class="pay">UPI</span><span class="pay">PhonePe</span><span class="pay">Google Pay</span><span class="pay">Paytm</span><span class="pay">Cards</span><span class="pay">Net Banking</span></div>
+      </div>
+      <div><h5>Explore</h5><ul>
+        <li><a href="#tiffin">What's in a tiffin</a></li><li><a href="#plans">Plans &amp; pricing</a></li>
+        <li><a href="#weekly">Weekly specials</a></li><li><a href="#journey">How it works</a></li>
+        <li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQs</a></li></ul></div>
+      <div><h5>Timings</h5><ul>
+        <li>Mon–Sat · Lunch &amp; Dinner</li><li>Sunday · Lunch only</li>
+        <li>Lunch delivered by 1 PM</li><li>Dinner delivered by 8 PM</li>
+        <li>Orders &amp; changes till 8 PM</li></ul></div>
+      <div><h5>Reach us</h5><ul>
+        <li><a href="tel:9232120599">92321 20599</a></li>
+        <li><a href="https://wa.me/919232120599">WhatsApp us</a></li>
+        <li>Pachpedi Naka, Raipur</li>
+        <li>Serving all of Raipur</li>
+        <li>FSSAI licensed kitchen</li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Mayu Tiffin Services · Raipur, Chhattisgarh</span>
+      <span>Fresh Taste. Homemade Love. Everyday.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a href="https://wa.me/919232120599" class="fab fab-wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.4z"/></svg>
+  </a>
+  <a href="tel:9232120599" class="fab fab-call" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+  </a>
+</div>
+
+<div class="toast" id="toast"><span class="tav">🍱</span><div><b id="tname">Priya from Shankar Nagar</b><small id="tact">started a monthly lunch plan</small></div></div>
+
+<script>
+(function(){
+'use strict';
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* loader */
+window.addEventListener('load', function(){
+  setTimeout(function(){ document.getElementById('loader').classList.add('gone'); }, reduce?200:1700);
+});
+
+/* header state */
+var hdr=document.getElementById('hdr'), hero=document.querySelector('.hero');
+function onScroll(){
+  var y=window.scrollY;
+  hdr.classList.toggle('solid', y>60);
+  hdr.classList.toggle('dark', y < hero.offsetHeight-90);
+}
+onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+/* mobile sheet */
+var burger=document.getElementById('burger'), sheet=document.getElementById('sheet');
+burger.addEventListener('click',function(){
+  var on=sheet.classList.toggle('on');
+  burger.classList.toggle('on',on);
+  burger.setAttribute('aria-expanded',on);
+  document.body.classList.toggle('locked',on);
+});
+sheet.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){
+    sheet.classList.remove('on');burger.classList.remove('on');
+    burger.setAttribute('aria-expanded','false');document.body.classList.remove('locked');
+  });
+});
+
+/* reveal */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+/* rail progress */
+var rail=document.getElementById('rail'), fill=document.getElementById('railfill');
+var stops=rail?Array.prototype.slice.call(rail.querySelectorAll('.stop')):[];
+function railTick(){
+  if(!rail) return;
+  var r=rail.getBoundingClientRect(), vh=window.innerHeight;
+  var p=(vh*0.62 - r.top)/r.height;
+  p=Math.max(0,Math.min(1,p));
+  fill.style.height=(p*100)+'%';
+  stops.forEach(function(s){
+    var sr=s.getBoundingClientRect();
+    s.classList.toggle('lit', sr.top < vh*0.66);
+  });
+}
+railTick(); window.addEventListener('scroll',railTick,{passive:true}); window.addEventListener('resize',railTick);
+
+/* faq */
+document.querySelectorAll('.faq').forEach(function(f){
+  var b=f.querySelector('button'), body=f.querySelector('.faqbody');
+  b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',function(){
+    var open=f.classList.contains('on');
+    document.querySelectorAll('.faq.on').forEach(function(o){
+      o.classList.remove('on'); o.querySelector('.faqbody').style.maxHeight=null;
+      o.querySelector('button').setAttribute('aria-expanded','false');
+    });
+    if(!open){ f.classList.add('on'); body.style.maxHeight=body.scrollHeight+'px'; b.setAttribute('aria-expanded','true'); }
+  });
+});
+
+/* chat */
+var msgs=document.getElementById('msgs');
+var replies={
+ "Aaj ka menu kya hai?":"Aaj lunch mein: dal tadka, aloo-matar sabzi, jeera rice, 3 soft roti, salad aur achar. 🍱 Kal Friday hai — paneer special aayega!",
+ "Monthly plan kitne ka hai?":"Monthly lunch ₹2000, dinner ₹2000, dono saath mein ₹3500 (₹500 bachate hain). Free delivery included. Trial meal sirf ₹60 mein try kar sakte hain.",
+ "Kal ka tiffin skip karna hai":"Ho gaya! Kal ka tiffin skip kar diya. Wo meal aapke plan ke end mein add ho jayega — koi charge nahi.",
+ "Delivery kab tak aayegi?":"Aapka lunch 12:52 PM tak pahunch jayega. Rider Pachpedi Naka se nikal chuka hai. 🛵"
+};
+function push(text,who,delay){
+  setTimeout(function(){
+    var d=document.createElement('div');
+    d.className='msg '+who; d.textContent=text;
+    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  },delay);
+}
+push("Namaste! 👋 Main Mayu Assistant hoon. Plan, menu, delivery ya skip — kuch bhi puchiye.","bot",300);
+push("Aap Hindi ya English, dono mein baat kar sakte hain.","bot",1000);
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    var q=c.getAttribute('data-q');
+    push(q,'me',0);
+    push(replies[q]||"Main pata karke abhi batati hoon — ya 92321 20599 par call kar lijiye.","bot",750);
+  });
+});
+
+/* social proof toast */
+var names=[["Priya from Shankar Nagar","started a monthly lunch plan"],
+           ["Arjun from Telibandha","ordered the ₹60 trial meal"],
+           ["Sneha from Devendra Nagar","renewed lunch + dinner"],
+           ["Rakesh from Pachpedi Naka","started a monthly dinner plan"],
+           ["Nidhi from Santoshi Nagar","ordered the ₹60 trial meal"]];
+var toast=document.getElementById('toast'), ti=0;
+function showToast(){
+  var n=names[ti%names.length]; ti++;
+  document.getElementById('tname').textContent=n[0];
+  document.getElementById('tact').textContent=n[1];
+  toast.classList.add('on');
+  setTimeout(function(){toast.classList.remove('on');},5200);
+}
+if(!reduce){ setTimeout(function(){ showToast(); setInterval(showToast,14000); },7000); }
+
+/* steam canvas */
+var cv=document.getElementById('steam');
+if(cv && !reduce){
+  var ctx=cv.getContext('2d'), parts=[], W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){
+    W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function mk(){
+    return {x:Math.random()*W,y:H+Math.random()*H*.4,r:Math.random()*46+22,
+      s:Math.random()*.34+.14,o:Math.random()*.05+.02,d:Math.random()*.6-.3};
+  }
+  function init(){ size(); parts=[]; var n=Math.round(W/26); for(var i=0;i<n;i++){var p=mk();p.y=Math.random()*H;parts.push(p);} }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i]; p.y-=p.s; p.x+=p.d*.34;
+      if(p.y<-p.r){ parts[i]=mk(); continue; }
+      var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+      g.addColorStop(0,'rgba(253,248,237,'+p.o+')');
+      g.addColorStop(1,'rgba(253,248,237,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  init(); loop();
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(init,220);});
+}
+})();
+</script>
+</body>
+</html>
